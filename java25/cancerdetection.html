@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Detection | casestudy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #cef5f9;
+        }
+        .container {
+            width: 90%;
+            margin: 0 auto;
+            background-color: rgba(174, 245, 239, 1);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            padding: 20px 0;
+            text-align: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo img {
+            height: 100px;
+            margin-right: 10px;
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0b9211;
+        }
+
+        nav {
+            background-color: #260db3; 
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: flex-start;
+        }
+        nav li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        nav li a:hover {
+            background-color: #0d24d7;
+        }
+
+        
+        .content-area {
+            display: flex;
+            padding: 20px;
+        }
+
+        
+        .main-content {
+            flex: 3; 
+            padding-right: 20px;
+        }
+        .post {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #b81f1f;
+            padding-bottom: 15px;
+        }
+        .post h3 {
+            color: #333;
+            font-size: 20px;
+            margin-top: 0;
+        }
+        .post-meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .read-more {
+            display: inline-block;
+            background-color: #5b31a3;
+            color: rgb(45, 120, 241);
+            padding: 5px 10px;
+            text-decoration: none;
+            margin-top: 10px;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        
+        .sidebar {
+            flex: 1; 
+            padding-left: 20px;
+            border-left: 1px solid #7cdb10;
+        }
+        .sidebar-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #d6b70c; 
+            border-top: 3px solid #b76910; 
+        }
+        .sidebar-section h4 {
+            color: #333;
+            font-size: 16px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+        .sidebar-section p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">
+            <img src="data:image/webp;base64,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" alt="Cancer care" height="500px"> 
+            <span class="logo-text">Cancer care</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#" style="background-color: #1f4bc4;">Home</a></li>
+            <li><a href="#" style="background-color: #1f4bc4;">Doctors</a></li>
+            <li><a href="#" style="background-color: #1f4bc4;">Appointments</a></li>
+            <li><a href="#" style="background-color: #1f4bc4;">Make Payment</a></li>
+            <li><a href="#" style="background-color: #1f4bc4;">Services</a></li>
+            <li><a href="#" style="background-color: #1f4bc4;">Contact Us</a></li>
+            <li><a href="#" style="background-color: #1f4bc4;">About Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="content-area">
+        <main class="main-content">
+            
+            <article class="post">
+                <h3>Doctor</h3>
+                <p class="post-meta"></p>
+                <p>
+                    1 . Dr. Suresh H. Advani – Mumbai
+
+Specialization: Medical Oncology
+Experience: 45+ years
+Highlights: Known as the Father of Medical Oncology in India. Pioneered bone marrow transplantation. Recipient of Padma Bhushan and Padma Shri awards.                </p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+
+            <article class="post">
+                <h3>Doctor</h3>
+                <p class="post-meta"></p>
+                <p>
+                    2 .  Dr. Ramesh Sarin – Delhi
+
+Specialization: Surgical Oncology (Breast Cancer)
+Experience: 40+ years
+Highlights: Renowned for breast cancer surgery and patient-centric care. Focuses on awareness and early detection.
+                </p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+
+            <article class="post">
+                <h3>Doctor</h3>
+                <p class="post-meta"></p>
+                <p>
+                    Dr. Ashok Vaid – Gurgaon
+
+Specialization: Hemato-Oncology
+Experience: 35+ years
+Highlights: Expert in stem cell transplants and leukemia treatment. Active in clinical trials and cancer research.
+                </p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+            
+        </main>
+
+        <aside class="sidebar">
+            
+            <div class="sidebar-section">
+                <h4>Surgery</h4>
+                <p>
+                    Purpose: To physically remove the tumor or cancerous tissue.
+Best for: Localized cancers that haven’t spread.
+Types: Open surgery or minimally invasive (laparoscopic) surgery.
+Note: Often used as a primary treatment or combined with others.
+                </p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Chemotherapy</h4>
+                <p>
+                    Purpose: Uses drugs to kill or stop the growth of cancer cells.
+Best for: Cancers that have spread or are aggressive.
+Side Effects: Fatigue, nausea, hair loss, immune suppression.
+Delivery: Oral pills or intravenous (IV) infusions.
+                </p>
+            </div>
+
+            <div class="sidebar-section">
+                <h4>Radiation Therapy</h4>
+                <p>
+                    Purpose: Uses high-energy rays to destroy cancer cells.
+Best for: Tumors in specific areas; often used with surgery or chemo.
+Types: External beam or internal (brachytherapy).
+Side Effects: Skin irritation, fatigue, localized pain.
+                </p>
+            </div>
+
+        </aside>
+    </div>
+
+</div>
+
+</body>
+</html>
